@@ -14,6 +14,9 @@ env/
 # OS
 .DS_Store
 
+# Matplotlib cache
+.mplcache/
+
 # Experiment tracking & training artifacts
 wandb/
 runs/
