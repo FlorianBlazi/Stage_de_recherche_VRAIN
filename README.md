@@ -8,7 +8,7 @@ This repository gathers the work I carried out during my **research internship a
 [VRAIN laboratory](https://vrain.upv.es/)** (Valencian Research Institute for Artificial
 Intelligence, Universitat Politècnica de València, Spain), April–August 2025.
 
-*Le rapport de stage complet (français) est disponible dans [`report/rapport_de_stage.pdf`](report/rapport_de_stage.pdf).*
+_Le rapport de stage complet (français) est disponible dans [`report/rapport_de_stage.pdf`](report/rapport_de_stage.pdf)._
 
 ---
 
@@ -32,27 +32,27 @@ Intelligence, Universitat Politècnica de València, Spain), April–August 2025
 
 Hundreds of scientific papers are published every day, making it hard for researchers to
 keep up. A single, generic summary often does not match a reader's specific need: one
-reader cares about *the problem being solved*, another about *the method*, another about
-*the results*. **Aspect-oriented summarization** addresses this by producing several
+reader cares about _the problem being solved_, another about _the method_, another about
+_the results_. **Aspect-oriented summarization** addresses this by producing several
 focused summaries per document, each targeting one facet of the work.
 
 ## The task: aspect-oriented summarization
 
 For each paper, the goal is to generate **three independent one-sentence summaries**:
 
-| Aspect | Question it answers |
-| --- | --- |
+| Aspect        | Question it answers                                 |
+| ------------- | --------------------------------------------------- |
 | **Challenge** | What research problem / gap does the paper address? |
-| **Approach**  | What method or solution is proposed? |
-| **Outcome**   | What are the main results or conclusions? |
+| **Approach**  | What method or solution is proposed?                |
+| **Outcome**   | What are the main results or conclusions?           |
 
-This is an *extreme summarization* setting (a full paper condensed into one sentence per
+This is an _extreme summarization_ setting (a full paper condensed into one sentence per
 aspect), which makes faithful information selection particularly challenging.
 
 ## Dataset: ACLSum
 
 [ACLSum](https://huggingface.co/datasets/sobamchan/aclsum) (Takeshita et al., NAACL 2024)
-is the first dataset built *from scratch* for multi-aspect summarization of scientific
+is the first dataset built _from scratch_ for multi-aspect summarization of scientific
 papers, **fully annotated by NLP domain experts**.
 
 - 250 annotated papers from the ACL community (ACL, NAACL, EMNLP, …)
@@ -67,12 +67,12 @@ This project focuses on the **abstractive** summaries.
 Four pretrained seq2seq architectures were fine-tuned — two "standard" models and two
 "long-context" variants able to ingest full papers:
 
-| Model | Type | Max input | Why |
-| --- | --- | --- | --- |
-| **BART-large** | standard seq2seq | 1024 | strong summarization baseline |
-| **T5-large** | standard seq2seq | 512 | versatile text-to-text model |
-| **LED-base** | long-context (Longformer enc-dec) | 16 384 | full-paper context, linear attention |
-| **LongT5-base** | long-context (T5 + TGlobal attention) | 8k+ | modern long-document summarizer |
+| Model           | Type                                  | Max input | Why                                  |
+| --------------- | ------------------------------------- | --------- | ------------------------------------ |
+| **BART-large**  | standard seq2seq                      | 1024      | strong summarization baseline        |
+| **T5-large**    | standard seq2seq                      | 512       | versatile text-to-text model         |
+| **LED-base**    | long-context (Longformer enc-dec)     | 16 384    | full-paper context, linear attention |
+| **LongT5-base** | long-context (T5 + TGlobal attention) | 8k+       | modern long-document summarizer      |
 
 Two modelling strategies were explored:
 
@@ -102,19 +102,19 @@ comparison (full fine-tuning baselines and the conditional single-model setup).
 
 ### LED-base + LoRA
 
-| Aspect | ROUGE-1 | ROUGE-2 | ROUGE-L | BERTScore-F1 |
-| --- | :---: | :---: | :---: | :---: |
-| Challenge | 31.4 | 12.2 | 24.6 | 88.1 |
-| Approach  | 44.4 | 21.9 | 37.9 | 89.9 |
-| Outcome   | 37.4 | 18.9 | 33.8 | 89.5 |
+| Aspect    | ROUGE-1 | ROUGE-2 | ROUGE-L | BERTScore-F1 |
+| --------- | :-----: | :-----: | :-----: | :----------: |
+| Challenge |  31.4   |  12.2   |  24.6   |     88.1     |
+| Approach  |  44.4   |  21.9   |  37.9   |     89.9     |
+| Outcome   |  37.4   |  18.9   |  33.8   |     89.5     |
 
 ### LongT5-base + LoRA
 
-| Aspect | ROUGE-1 | ROUGE-2 | ROUGE-L | BERTScore-F1 |
-| --- | :---: | :---: | :---: | :---: |
-| Challenge | 30.4 | 11.4 | 24.5 | 87.7 |
-| Approach  | **46.7** | **25.1** | **41.2** | **90.3** |
-| Outcome   | **39.8** | 19.5 | 33.4 | 89.4 |
+| Aspect    | ROUGE-1  | ROUGE-2  | ROUGE-L  | BERTScore-F1 |
+| --------- | :------: | :------: | :------: | :----------: |
+| Challenge |   30.4   |   11.4   |   24.5   |     87.7     |
+| Approach  | **46.7** | **25.1** | **41.2** |   **90.3**   |
+| Outcome   | **39.8** |   19.5   |   33.4   |     89.4     |
 
 **Key findings**
 
@@ -156,7 +156,7 @@ aspect-based-summarization/
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/aspect-based-summarization.git
+git clone https://github.com/FlorianBlazi/aspect-based-summarization.git
 cd aspect-based-summarization
 
 python -m venv .venv
@@ -202,11 +202,11 @@ python src/inference_demo.py
 All fine-tuned models are also available on the Hub under
 [`floflodebilbao`](https://huggingface.co/floflodebilbao):
 
-| Setup | Challenge | Approach | Outcome |
-| --- | --- | --- | --- |
-| LED + LoRA | `Lora_LED_sum_challenge` | `Lora_LED_sum_approach` | `Lora_LED_sum_outcome` |
-| LongT5 + LoRA | `Lora_long_T5_sum_challenge` | `Lora_long_T5_sum_approach` | `Lora_long_T5_sum_outcome` |
-| Conditional (all aspects) | `LoRA_LED_all_aspects` / `LEDv3_ACLsum_all_aspects` | | |
+| Setup                     | Challenge                                           | Approach                    | Outcome                    |
+| ------------------------- | --------------------------------------------------- | --------------------------- | -------------------------- |
+| LED + LoRA                | `Lora_LED_sum_challenge`                            | `Lora_LED_sum_approach`     | `Lora_LED_sum_outcome`     |
+| LongT5 + LoRA             | `Lora_long_T5_sum_challenge`                        | `Lora_long_T5_sum_approach` | `Lora_long_T5_sum_outcome` |
+| Conditional (all aspects) | `LoRA_LED_all_aspects` / `LEDv3_ACLsum_all_aspects` |                             |                            |
 
 The lightweight LoRA adapters are also committed directly under [`models/`](models/).
 
@@ -219,11 +219,11 @@ RSE/ethics considerations, the methodology and a detailed analysis of the result
 ## Acknowledgements
 
 - **Supervisor:** Vicent Ahuir Esteve — MLLP team, VRAIN laboratory (UPV, Valencia).
-- **Dataset:** Takeshita et al., *ACLSum: Aspect-based Summarization of Scientific Papers*, NAACL 2024.
+- **Dataset:** Takeshita et al., _ACLSum: Aspect-based Summarization of Scientific Papers_, NAACL 2024.
 - Built with [Hugging Face Transformers](https://github.com/huggingface/transformers),
   [PEFT](https://github.com/huggingface/peft), [Datasets](https://github.com/huggingface/datasets)
   and [Evaluate](https://github.com/huggingface/evaluate).
 
 ---
 
-*Author: Florian Blazi — ENSEA engineering student. Internship at VRAIN (UPV), 2025.*
+_Author: Florian Blazi — ENSEA engineering student. Internship at VRAIN (UPV), 2025._
