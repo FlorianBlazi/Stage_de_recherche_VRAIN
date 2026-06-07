@@ -1,0 +1,22 @@
+# Python 3.10+
+# Versions correspond to the environment used during the internship
+# (see the auto-generated model cards under models/ for reference).
+
+torch==2.7.0
+transformers==4.53.1
+datasets==3.6.0
+tokenizers==0.21.1
+peft==0.15.2
+accelerate>=1.0.0
+evaluate>=0.4.0
+huggingface_hub>=0.30.0
+
+# Metrics
+rouge_score>=0.1.2
+sacrebleu>=2.4.0
+bert_score>=0.3.13
+
+# Tokenizers / utils
+sentencepiece>=0.2.0
+python-Levenshtein>=0.25.0
+numpy>=1.26.0

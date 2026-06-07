@@ -1,0 +1,28 @@
+# Secrets / environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.conda/
+env/
+
+# OS
+.DS_Store
+
+# Experiment tracking & training artifacts
+wandb/
+runs/
+checkpoint-*/
+*.pt
+optimizer.pt
+rng_state.pth
+scheduler.pt
+
+# Logs
+*.log
+screenlog.*
